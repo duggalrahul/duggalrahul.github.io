@@ -1,602 +1,416 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-  <head>
-  <meta name=viewport content=“width=800”>
-  <meta name="generator" content="HTML Tidy for Linux/x86 (vers 11 February 2007), see www.w3.org">
-  <style type="text/css">
-    /* Color scheme stolen from Sergey Karayev */
-    a {
-    color: #1772d0;
-    text-decoration:none;
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rahul Duggal | Agentic systems</title>
+  <meta name="description" content="Rahul Duggal researches and develops agentic systems at Google for general robotic manipulation, time series forecasting, and infrastructure monitoring.">
+  <style>
+    :root {
+      --ink: #172638;
+      --text: #324458;
+      --muted: #536679;
+      --blue: #075fa9;
+      --line: #dce3eb;
     }
-    a:focus, a:hover {
-    color: #f09228;
-    text-decoration:none;
+    body {
+      max-width: 880px;
+      margin: auto;
+      padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem) 2rem;
+      color: var(--text);
+      font: 1rem/1.55 "Helvetica Neue", Arial, sans-serif;
     }
-    body,td,th,tr,p,a {
-    font-family: 'Lato', Verdana, Helvetica, sans-serif;
-    font-size: 14px
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, strong { color: var(--ink); }
+    h1, h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.1rem; line-height: 1.35; letter-spacing: -.012em; }
+    a { color: var(--blue); text-decoration: none; text-underline-offset: .18em; }
+    a:hover, a:focus-visible, .bio a { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    header {
+      display: grid;
+      grid-template-columns: 1fr 25%;
+      gap: 1.2rem 6%;
+      align-items: center;
     }
-    strong {
-    font-family: 'Lato', Verdana, Helvetica, sans-serif;
-    font-size: 14px;
+    .role { margin-top: .35rem; font-size: 1.18rem; color: var(--blue); font-weight: 500; }
+    .portrait {
+      width: 100%;
+      max-width: 192px;
+      aspect-ratio: 1;
+      position: relative;
+      justify-self: center;
+      grid-area: 1 / 2 / 3 / 3;
     }
-    heading {
-    font-family: 'Lato', Verdana, Helvetica, sans-serif;
-    font-size: 22px;
+    .portrait .still { aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+    .portrait button {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      cursor: pointer;
     }
-    papertitle {
-    font-family: 'Lato', Verdana, Helvetica, sans-serif;
-    font-size: 14px;
-    font-weight: 700
+    .portrait button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .portrait canvas { position: absolute; width: 130%; height: auto; left: -15%; top: -15%; pointer-events: none; }
+    .portrait:not(.drawing) canvas, .portrait.drawing .still { visibility: hidden; }
+    .portrait:not(.drawing) button:is(:hover, :focus-visible)::after {
+      content: "↻";
+      position: absolute;
+      right: 4%;
+      bottom: 4%;
+      font: 1.1rem/1.5 "Helvetica Neue", Arial, sans-serif;
+      color: var(--blue);
+      background: white;
+      width: 1.65rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
     }
-    name {
-    font-family: 'Lato', Verdana, Helvetica, sans-serif;
-    font-size: 32px;
+    @media print {
+      .portrait button { display: none; }
+      .portrait.drawing .still { visibility: visible; }
     }
-    p {
-      text-align: justify;
-    }
-    .publications p{
-      margin-top: 3px;
-      margin-bottom: 3px;
-    }
-    .one
-    {
-    width: 160px;
-    height: 160px;
-    position: relative;
-    }
-    .two
-    {
-    width: 160px;
-    height: 160px;
-    position: absolute;
-    transition: opacity .2s ease-in-out;
-    -moz-transition: opacity .2s ease-in-out;
-    -webkit-transition: opacity .2s ease-in-out;
-    }
-    .fade {
-     transition: opacity .2s ease-in-out;
-     -moz-transition: opacity .2s ease-in-out;
-     -webkit-transition: opacity .2s ease-in-out;
-    }
-    .inline-icon {
-       vertical-align: bottom;
-       font-size: 16px !important;
-    }
-    span.highlight {
-        background-color: #ffffd0;
-
-    .description {
-    font-size: 100%;
-    font-family: Verdana, Arial, Helvetica, sans-serif;
-    font-style: italic;
-    text-align: justify;
-  
-}
+    .portrait img { display: block; width: 87%; height: auto; margin: 0 auto; }
+    .bio p + p { margin-top: .8rem; }
+    .bio strong { color: inherit; }
+    nav, .resources { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-weight: 600; }
+    nav { margin-top: 1.2rem; }
+    main { margin-top: 3rem; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    h2 { padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+    article, footer { font-size: .925rem; }
+    article { display: grid; grid-template-columns: 4.6rem 1fr; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+    time { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    article p { margin-top: .35rem; }
+    .authors a { color: inherit; }
+    .authors a:hover, .authors a:focus-visible { color: var(--blue); }
+    .venue { color: var(--muted); font-style: italic; }
+    .topics { font-size: .85rem; color: #874722; }
+    .resources { margin-top: .5rem; }
+    footer { padding-top: 1.5rem; color: var(--muted); }
+    @media (max-width: 660px) {
+      header { grid-template-columns: 1fr 22%; column-gap: 4%; }
+      .portrait { grid-row: 1; }
+      .role { font-size: 1rem; text-wrap: balance; }
+      .bio { grid-column: 1 / -1; }
+      nav a, .resources a { padding-block: .25rem; }
+      nav { gap: .7rem 1rem; font-size: .95rem; }
+      main { margin-top: 2.25rem; }
+      h2 { font-size: 1.5rem; }
+      article { grid-template-columns: 1fr; gap: .35rem; }
+      time { font-size: .85rem; }
     }
   </style>
-  <link rel="icon" type="image/png" href="seal_icon.png">
-  <title>Rahul Duggal</title>
-  <meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
-  <link href='http://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Icons"rel="stylesheet">
-  </head>
-  <body>
+  <script defer src="Personal/robot-sketch.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Rahul Duggal</h1>
+      <p class="role">Senior Research Engineer at&nbsp;Google</p>
+    </div>
+    <div class="portrait">
+      <div class="still">
+        <img src="Personal/rahul-duggal.png" alt="Rahul Duggal" width="1086" height="1448">
+      </div>
+      <button type="button" hidden aria-label="Replay robot sketch">
+        <canvas width="416" height="416" aria-hidden="true"></canvas>
+      </button>
+    </div>
+    <div class="bio">
+      <p>My work at <a href="https://aiinfra.google/cair/" aria-label="Google Cloud and AI Research team">Google</a> focuses on researching and developing <strong>agentic systems</strong> for general robotic manipulation, time series forecasting, and infrastructure monitoring.</p>
+      <p>Previously, as an Applied Scientist at AWS AI, I helped build a multimodal foundation model for <a href="https://aws.amazon.com/bedrock/bda/">Amazon Bedrock Data Automation</a> and computer vision features for <a href="https://aws.amazon.com/rekognition/">Amazon Rekognition</a>.</p>
+      <p>Before that, I earned my PhD in Computer Science at Georgia Tech, where <a href="https://poloclub.github.io/polochau/">Polo Chau</a> and <a href="https://siebelschool.illinois.edu/about/people/all-faculty/jimeng">Jimeng Sun</a> advised my research on robust and efficient machine learning.</p>
+      <nav aria-label="Contact and profiles">
+        <a href="https://scholar.google.com/citations?user=uCNR2bIAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/duggalrahul">GitHub</a>
+        <a href="https://www.linkedin.com/in/rahulduggal26">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
 
-     
+  <main>
+    <h2>Selected publications</h2>
 
-  <table width="800" border="0" align="center" cellspacing="0" cellpadding="0">
-    <tr>
-    <td>
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <tr>
-        <td width="67%" valign="middle">
-        <p style="text-align:center">
-          <name align="center">Rahul Duggal</name>
-        </p>
-        <p>I'm an Applied Scientist in the AWS AI Computer Vision group where I work on building large-scale, multimodal foundation models. My work has contributed to the content moderation and face understanding usecases within the <a href="https://aws.amazon.com/rekognition/" target="_blank">AWS Rekognition service</a>.
-        </p>
-        
+    <article>
+      <time datetime="2026">2026</time>
+      <div>
+        <h3>What Do Additional Agents Buy? A Controlled Comparison of Single- &amp; Multi-Agent Systems</h3>
+        <p class="authors"><a href="https://www.vanderschaar-lab.com/research-team/#:~:text=Max%20Ruiz%20Luyten">Max Ruiz Luyten</a>, <strong>Rahul Duggal</strong>, <a href="https://tomas.pfister.fi/">Tomas Pfister</a>, <a href="https://www.vanderschaar-lab.com/prof-mihaela-van-der-schaar/">Mihaela van der Schaar</a>, <a href="https://sites.google.com/view/jinsungyoon/">Jinsung Yoon</a></p>
+        <p class="venue">arXiv preprint, December 2026</p>
+        <p class="topics">Multi-agent systems · Agent evaluation · Test-time compute</p>
+        <div class="resources">
+          <a href="https://arxiv.org/pdf/2612.28759">arXiv</a>
+        </div>
+      </div>
+    </article>
 
-        <p>
-         Previously, I earned my PhD in Computer Science from the Georgia Institute of Technology where I worked on robust and efficient machine learning and was advised by <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a> and <a href="https://www.sunlab.org" target="_blank">Jimeng Sun</a>.
-        </p>
+    <article>
+      <time datetime="2024">2024</time>
+      <div>
+        <h3>Robustness Preserving Fine-tuning using Neuron Importance</h3>
+        <p class="authors"><a href="https://www.guangrui.li">Guangrui Li</a>, <strong>Rahul Duggal</strong>, <a href="https://aaditya-singh.github.io">Aaditya Singh</a>, <a href="https://kkundu10.github.io">Kaustav Kundu</a>, <a href="https://scholar.google.com/citations?user=c8WhHZkAAAAJ&amp;hl=en">Bing Shuai</a>, <a href="https://scholar.google.com/citations?hl=en&amp;user=WOKzhzYAAAAJ">Jonathan Wu</a></p>
+        <p class="venue">European Conference on Computer Vision (ECCV), Milan, Italy</p>
+        <p class="topics">Vision-language modeling · Foundation models · Fine-tuning</p>
+        <div class="resources">
+          <a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08486.pdf">Paper</a>
+          <a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/08486-supp.pdf">Supplementary</a>
+        </div>
+      </div>
+    </article>
 
-      
- 
+    <article>
+      <time datetime="2024">2024</time>
+      <div>
+        <h3>Open-World Dynamic Prompt and Continual Visual Representation Learning</h3>
+        <p class="authors"><a href="https://lotusroot-kim.github.io/research_homepage/">Youngeun Kim</a>, <a href="https://scholar.google.com/citations?hl=en&amp;user=DPkGz_4AAAAJ">Jun Fang</a>, Qin Zhang, <a href="https://zhaoweicai.github.io">Zhaowei Cai</a>, <a href="https://yantaoshen.github.io">Yantao Shen</a>, <strong>Rahul Duggal</strong>, <a href="https://driptarc.github.io">Dripta S. Raychaudhuri</a>, <a href="https://pages.ucsd.edu/~ztu/">Zhuowen Tu</a>, <a href="https://scholar.google.com/citations?hl=en&amp;user=Tip8gvoAAAAJ">Yifan Xing</a>, <a href="https://scholar.google.com/citations?user=zKVRF9IAAAAJ&amp;hl=en&amp;oi=ao">Onkar Dabeer</a></p>
+        <p class="venue">European Conference on Computer Vision (ECCV), Milan, Italy</p>
+        <p class="topics">Foundation models · Continual learning</p>
+        <div class="resources">
+          <a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06595.pdf">Paper</a>
+          <a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06595-supp.pdf">Supplementary</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2023">2023</time>
+      <div>
+        <h3>Robust Principles: Architectural Design Principles for Adversarially Robust CNNs</h3>
+        <p class="authors"><a href="https://shengyun-peng.github.io">ShengYun Peng</a>, <a href="https://xuweilin.org">Weilin Xu</a>, <a href="https://corneli.us/">Cory Cornelius</a>, <a href="https://matthewdhull.github.io">Matthew Hull</a>, <a href="https://www.kevinyli.com">Kevin Li</a>, <strong>Rahul Duggal</strong>, <a href="https://mphute.github.io">Mansi Phute</a>, <a href="https://scholar.google.com/citations?user=sZhv31AAAAAJ&amp;hl=en">Jason Martin</a>, <a href="https://poloclub.github.io/polochau/">Duen Horng Chau</a></p>
+        <p class="venue">British Machine Vision Conference (BMVC), Aberdeen, UK</p>
+        <p class="topics">Adversarial robustness</p>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2308.16258">Paper</a>
+          <a href="https://github.com/poloclub/robust-principles">Code</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2023">2023</time>
+      <div>
+        <h3>ConceptEvo: Interpreting Concept Evolution in Deep Learning Training</h3>
+        <p class="authors"><a href="https://haekyu.com">Haekyu Park</a>, <a href="https://seongmin.xyz/">Seongmin Lee</a>, <a href="https://www.bhoov.com">Ben Hoover</a>, <a href="https://www.austinpwright.com">Austin Wright</a>, <a href="https://oshaikh.com">Omar Shaikh</a>, <strong>Rahul Duggal</strong>, <a href="https://nilakshdas.com">Nilaksh Das</a>, <a href="https://jhoffman.github.io/">Judy Hoffman</a>, <a href="https://poloclub.github.io/polochau/">Polo Chau</a></p>
+        <p class="venue">International Conference on Information and Knowledge Management (CIKM), Birmingham, UK</p>
+        <p class="topics">Interpretability</p>
+        <div class="resources">
+          <a href="https://arxiv.org/pdf/2203.16475.pdf">Paper</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2022">2022</time>
+      <div>
+        <h3>Robust Efficient Edge AI: New Principles and Frameworks for Empowering Artificial Intelligence on Edge Devices</h3>
+        <p class="authors"><strong>Rahul Duggal</strong></p>
+        <p class="venue">PhD Dissertation, Georgia Tech</p>
+        <div class="resources">
+          <a href="https://repository.gatech.edu/server/api/core/bitstreams/23cee083-64f3-4dfb-bfd4-ae56681ae005/content">Thesis</a>
+          <a href="Dissertation/rahul-thesis-defense.pdf">Slides</a>
+        </div>
+      </div>
+    </article>
 
-        <p align=center>
-          <a href="https://github.com/duggalrahul" target="_blank">Github</a> &nbsp/&nbsp
-          <a href="https://scholar.google.com/citations?user=uCNR2bIAAAAJ&hl=en" target="_blank">Google Scholar</a> &nbsp/&nbsp
-          <a href="mailto:rahulduggal2608@gmail.com" target="_blank">Email</a> &nbsp/&nbsp
-          <a href="Personal/cv.pdf" target="_blank">CV</a>        
-        </p>
-        </td>
-        <td width="33%">
-        <img style='height: auto; width: 100%; object-fit: contain; border-radius:50%' src="Personal/dp.jpg">
-        </td>       
-      </tr>
-      </table>
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <tr>
-        <!--<td width="100%" valign="middle">
-          <heading>Research</heading>
-          <p>
-          My interests lie at the intersection of computer science and healthcare. Specifically, I'm excited about developing solutions to impactful problems in medical imaging, healthcare analytics using deep learning.
-          </p>
-        </td>-->
-      </tr>
-      </table>
+    <article>
+      <time datetime="2022">2022</time>
+      <div>
+        <h3>Towards Regression-Free Neural Networks for Diverse Compute Platforms</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://zhhoper.github.io">Hao Zhou</a>, <a href="https://scholar.google.com/citations?hl=en&amp;user=DPkGz_4AAAAJ">Jun Fang</a>, <a href="https://scholar.google.com/citations?user=U3KDpBUAAAAJ&amp;hl=en">Shuo Yang</a>, <a href="https://yjxiong.me/">Yuanjun Xiong</a>, <a href="https://www.linkedin.com/in/wei-xia">Wei Xia</a></p>
+        <p class="venue">European Conference on Computer Vision (ECCV), Tel Aviv, Israel</p>
+        <p class="topics">Neural architecture search · Representation learning</p>
+        <div class="resources">
+          <a href="https://arxiv.org/pdf/2209.13740.pdf">Paper</a>
+          <a href="ECCV_2022/REGNAS_poster.pdf">Poster</a>
+          <a href="https://youtu.be/_5JDfQKk3LU">Video</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2022">2022</time>
+      <div>
+        <h3>MalNet: A Large-Scale Cybersecurity Image Database of Malicious Software</h3>
+        <p class="authors"><a href="https://www.scottfreitas.com/">Scott Freitas</a>, <strong>Rahul Duggal</strong>, <a href="https://poloclub.github.io/polochau/">Polo Chau</a></p>
+        <p class="venue">International Conference on Information and Knowledge Management (CIKM), Atlanta, Georgia</p>
+        <p class="topics">Malware classification · Class imbalance</p>
+        <div class="resources">
+          <a href="https://arxiv.org/pdf/2102.01072.pdf">Paper</a>
+          <a href="https://mal-net.org">Demo</a>
+          <a href="https://github.com/safreita1/malnet-image">Code</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2021">2021</time>
+      <div>
+        <h3>Compatibility-aware Heterogeneous Visual Search</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://zhhoper.github.io">Hao Zhou</a>, <a href="https://scholar.google.com/citations?user=U3KDpBUAAAAJ&amp;hl=en">Shuo Yang</a>, <a href="https://yjxiong.me/">Yuanjun Xiong</a>, <a href="https://www.linkedin.com/in/wei-xia">Wei Xia</a>, <a href="https://pages.ucsd.edu/~ztu/">Zhuowen Tu</a>, <a href="https://en.wikipedia.org/wiki/Stefano_Soatto">Stefano Soatto</a></p>
+        <p class="venue">Computer Vision and Pattern Recognition (CVPR), Nashville, USA</p>
+        <p class="topics">Neural architecture search · Visual search · Compatible representations</p>
+        <div class="resources">
+          <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Duggal_Compatibility-Aware_Heterogeneous_Visual_Search_CVPR_2021_paper.pdf">Paper</a>
+          <a href="https://openaccess.thecvf.com/content/CVPR2021/supplemental/Duggal_Compatibility-Aware_Heterogeneous_Visual_CVPR_2021_supplemental.pdf">Supplementary</a>
+          <a href="CVPR_2021/CVPR_poster.pdf">Poster</a>
+          <a href="https://youtu.be/z7gpfEQB0R8">Video</a>
+        </div>
+      </div>
+    </article>
 
- <!---<li><table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-      <td>
-      <heading>News</heading>
-      </td>
-    </tr>
-  </table>
-  <ul style="margin-top:0px">
-    <li>
-      [<strong>Jan '20</strong>] - Paper accepted at WWW 2020.
-    </li>
-    <li>
-      [<strong>Jan '20</strong>] - TA for the Deep Learning course (CS 7643).
-    </li>
-    <li>
-      [<strong>Nov '19</strong>] - New paper-CUP, on arxiv!
-    </li>
-    <li>
-      [<strong>Aug '18</strong>] - Started as a Ph.D. computer science student at Georgia Tech.
-    </li>
-    
-      [<strong>Oct '17</strong>] - Started as a Software Developer at Epic Systems, USA.
-    </li>
-    <li>
-      [<strong>Oct '17</strong>] - Poster presented at ICCV Workshops 2017, Venice, Italy.
-    </li>
-    <li>
-      [<strong>Sep '17</strong>] - Paper presented at MICCAI 2017, Quebec City, Canada.
-    </li>
-  </ul>
+    <article>
+      <time datetime="2021">2021</time>
+      <div>
+        <h3>HAR: Hardness Aware Reweighting for Imbalanced Datasets</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://www.scottfreitas.com/">Scott Freitas</a>, <a href="https://cse.iitkgp.ac.in/~sunnyd/">Sunny Dhamnani</a>, <a href="https://poloclub.github.io/polochau/">Polo Chau</a>, <a href="https://siebelschool.illinois.edu/about/people/all-faculty/jimeng">Jimeng Sun</a></p>
+        <p class="venue">IEEE Conference on Big Data (BigData), Orlando, USA</p>
+        <p class="topics">Class imbalance · Early exiting</p>
+        <div class="resources">
+          <a href="BigData_2021/HAR.pdf">Paper</a>
+          <a href="BigData_2021/HAR_slides.pdf">Slides</a>
+          <a href="https://youtu.be/6NXhjO4iRXA">Video</a>
+        </div>
+      </div>
+    </article>
 
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-      <td>
-      <heading>Publications</heading>
-      </td>
-    </tr>
-  </table>-->
+    <article>
+      <time datetime="2021">2021</time>
+      <div>
+        <h3>CUP: Cluster Pruning for Efficient Deep Neural Networks</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://sites.google.com/view/danicaxiao/home">Cao Xiao</a>, <a href="https://vuduc.org/v2/">Richard Vuduc</a>, <a href="https://poloclub.github.io/polochau/">Polo Chau</a>, <a href="https://siebelschool.illinois.edu/about/people/all-faculty/jimeng">Jimeng Sun</a></p>
+        <p class="venue">IEEE Conference on Big Data (BigData), Orlando, USA</p>
+        <p class="topics">Filter pruning · Clustering · Neural network compression</p>
+        <div class="resources">
+          <a href="BigData_2021/CUP.pdf">Paper</a>
+          <a href="https://github.com/duggalrahul/CUP_Public">Code</a>
+          <a href="BigData_2021/CUP_slides.pdf">Slides</a>
+          <a href="https://youtu.be/tywQywFJekg">Video</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2021">2021</time>
+      <div>
+        <h3>NeuroCartography: Scalable Automatic Visual Summarization of Concepts in Deep Neural Networks</h3>
+        <p class="authors"><a href="https://haekyu.com">Haekyu Park</a>, <a href="https://nilakshdas.com/">Nilaksh Das</a>, <strong>Rahul Duggal</strong>, <a href="https://www.austinpwright.com">Austin P. Wright</a>, <a href="https://oshaikh.com">Omar Shaikh</a>, <a href="https://fredhohman.com">Fred Hohman</a>, <a href="https://poloclub.github.io/polochau/">Duen Horng Chau</a></p>
+        <p class="venue">IEEE Transactions on Visualization and Computer Graphics (TVCG)</p>
+        <p class="topics">Concept visualization · Neural networks</p>
+        <div class="resources">
+          <a href="https://arxiv.org/pdf/2108.12931.pdf">Paper</a>
+          <a href="https://poloclub.github.io/neuro-cartography/">Demo</a>
+        </div>
+      </div>
+    </article>
 
+    <article>
+      <time datetime="2020">2020</time>
+      <div>
+        <h3>REST: Robust and Efficient Neural Networks for Sleep Staging in the Wild</h3>
+        <p class="authors"><strong>Rahul Duggal</strong><sup>*</sup>, <a href="https://www.scottfreitas.com/">Scott Freitas</a><sup>*</sup>, <a href="https://sites.google.com/view/danicaxiao/home">Cao Xiao</a>, <a href="https://poloclub.github.io/polochau/">Polo Chau</a>, <a href="https://siebelschool.illinois.edu/about/people/all-faculty/jimeng">Jimeng Sun</a> (* = equal contribution)</p>
+        <p class="venue">The Web Conference (WWW), Taipei (Oral)</p>
+        <p class="topics">Filter pruning · Noise robustness · Adversarial training</p>
+        <div class="resources">
+          <a href="https://dl.acm.org/doi/abs/10.1145/3366423.3380241">Paper</a>
+          <a href="https://arxiv.org/pdf/2001.11363.pdf">arXiv</a>
+          <a href="https://github.com/duggalrahul/REST">Code</a>
+          <a href="https://youtu.be/7-zTIF2WEOw">Video</a>
+        </div>
+      </div>
+    </article>
 
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" class="publications">
+    <article>
+      <time datetime="2020">2020</time>
+      <div>
+        <h3>GCTI-SN: Geometry-inspired chemical and tissue invariant stain normalization of microscopic medical images</h3>
+        <p class="authors"><a href="https://www.iiitd.edu.in/~anubha/">Anubha Gupta</a>, <strong>Rahul Duggal</strong>, <a href="https://shivgahlout.github.io">Shiv Gehlot</a>, <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&amp;hl=en">Ritu Gupta</a>, Anvit Mangal, Lalit Kumar, Nisarg Thakkar, Devprakash Satpathy</p>
+        <p class="venue">Medical Image Analysis</p>
+        <p class="topics">Stain normalization · Singular value decomposition · Basis alignment</p>
+        <div class="resources">
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S1361841520301523">Paper</a>
+          <a href="https://github.com/shivgahlout/GCTI-SN">Code</a>
+        </div>
+      </div>
+    </article>
 
-    <tr>
-      <td>
-      <heading>Publications</heading>
-      </td>
-    </tr>
+    <article>
+      <time datetime="2018">2018</time>
+      <div>
+        <h3>PCSeg: Color model driven probabilistic multiphase level set based tool for plasma cell segmentation in multiple myeloma</h3>
+        <p class="authors"><a href="https://www.iiitd.edu.in/~anubha/">Anubha Gupta</a>, Pramit Mallick, <a href="https://www.iiitd.ac.in/ojaswa">Ojaswa Sharma</a>, <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&amp;hl=en">Ritu Gupta</a>, <strong>Rahul Duggal</strong></p>
+        <p class="venue">PLOS ONE</p>
+        <p class="topics">Stain segmentation · Level sets</p>
+        <div class="resources">
+          <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0207908">Paper</a>
+        </div>
+      </div>
+    </article>
 
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-        <td valign="top" width="75%">
-            <papertitle>Robustness Preserving Fine-tuning using Neuron Importance</papertitle>,<p>
-                <a href="http://www.guangrui.li" target="_blank">Guangrui Li </a>, 
-                <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>, 
-                <a href="https://aaditya-singh.github.io" target="_blank">Aaditya Singh</a>,
-                <a href="https://kkundu10.github.io" target="_blank">Kaustav Kundu</a>,
-                <a href="https://scholar.google.com/citations?user=c8WhHZkAAAAJ&hl=en" target="_blank">Bing Shuai</a>,
-                <a href="https://scholar.google.com/citations?hl=en&user=WOKzhzYAAAAJ" target="_blank">Jonathan Wu</a>
-            </p>
-            <em>European Conference of Computer Vision (<b>ECCV</b>), 2024, Milan, Italy</em>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> Vision-Language Modeling, Foundation Models, Fine-tuning 
-            </p>
-        </td>
-    </tr>
+    <article>
+      <time datetime="2017">2017</time>
+      <div>
+        <h3>SD-Layer: Stain Deconvolutional layer for CNNs in Medical Microscopic Imaging</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://www.iiitd.edu.in/~anubha/">Anubha Gupta</a>, <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&amp;hl=en">Ritu Gupta</a>, Pramit Mallick</p>
+        <p class="venue">Medical Image Computing and Computer Assisted Intervention (MICCAI), Quebec City, Canada</p>
+        <p class="topics">Tissue classification · Conv nets · Optical density colorspace</p>
+        <div class="resources">
+          <a href="https://link.springer.com/chapter/10.1007/978-3-319-66179-7_50">Paper</a>
+          <a href="https://github.com/duggalrahul/SD-Layer">Code</a>
+          <a href="MICCAI_2017/MICCAI_Poster.pdf">Poster</a>
+        </div>
+      </div>
+    </article>
 
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-        <td valign="top" width="75%">
-            <papertitle>Open-World Dynamic Prompt and Continual Visual Representation Learning</papertitle>,<p>
-                <a href="https://youngryan1993.github.io/homepage/" target="_blank">Youngeun Kim</a>, 
-                <a href="https://scholar.google.com/citations?hl=en&user=DPkGz_4AAAAJ" target="_blank">Jun Fang</a>, 
-                Qin Zhang,
-                <a href="https://zhaoweicai.github.io" target="_blank">Zhaowei Cai</a>,
-                <a href="https://yantaoshen.github.io" target="_blank">Yantao Shen</a>,
-                <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-                <a href="https://driptarc.github.io" target="_blank">Dripta Raychaudhuri</a>,
-                <a href="https://pages.ucsd.edu/~ztu/" target="_blank">Zhuowen Tu</a>,
-                <a href="https://scholar.google.com/citations?hl=en&user=Tip8gvoAAAAJ" target="_blank">Yifan Xing</a>,
-                <a href="https://scholar.google.com/citations?user=zKVRF9IAAAAJ&hl=en&oi=ao" target="_blank">Onkar Dabeer</a>
-                
-            </p>
-            <em>European Conference of Computer Vision (<b>ECCV</b>), 2024, Milan, Italy</em>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> Foundation Models, Continual Learning
-            </p>
-        </td>
-    </tr>
-        <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-      <td valign="top" width="75%">
-        <papertitle>Robust Principles: Architectural Design Principles for Adversarially Robust CNNs</papertitle>
-        <p><a href="https://shengyun-peng.github.io" target="_blank"> ShengYun Peng</a>,
-        <a href="https://xuweilin.org" target="_blank"> Weilin Xu</a>,
-        <a href="http://corneli.us" target="_blank"> Cory Cornelius</a>,
-        <a href="https://matthewdhull.github.io" target="_blank"> Matthew Hull</a>,
-        <a href="#" target="_blank"> Kevin Li</a>,
-        <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-        <a href="https://www.kevinyli.com" target="_blank"> Rahul Duggal</a>,
-        <a href="https://mphute.github.io" target="_blank"> Mansi Phute</a>,
-        <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a></p>
-        <a href="https://scholar.google.com/citations?user=sZhv31AAAAAJ&hl=en" target="_blank">Jason Martin</a></p>
-        <p><em>British Machine Vision Conference (BMVC), 2023, Aberdeen, UK</em></p>
-        [<a href="https://arxiv.org/abs/2308.16258" target="_blank">paper</a>]
-        [<a href="https://github.com/poloclub/robust-principles" target="_blank">code</a>]
-        </p>
-        <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i>Adversarial robustness
-        </p>
-      </td>
-    </tr>
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-      <td valign="top" width="75%">
-        <papertitle>ConceptEvo: Interpreting Concept Evolution in Deep Learning Training</papertitle>
-        <p><a href="https://haekyu.com" target="_blank"> Haekyu Park</a>,
-        <a href="http://www.seongmin.xyz" target="_blank"> Seongmin Lee</a>,
-        <a href="https://www.bhoov.com" target="_blank"> Ben Hoover</a>,
-        <a href="https://www.austinpwright.com" target="_blank"> Austin Wright</a>,
-        <a href="https://oshaikh.com" target="_blank"> Omar Shaikh</a>,
-        <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-        <a href="https://nilakshdas.com" target="_blank"> Nilaksh Das</a>,
-        <a href="https://faculty.cc.gatech.edu/~judy/" target="_blank"> Judy Hoffman</a>,
-        <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a></p>
-        <em>International Conference on Information and Knowledge Management (CIKM), 2023, Birmingham, UK</em>
-        <p>
-        [<a href="https://arxiv.org/pdf/2203.16475.pdf" target="_blank">paper</a>]
-        </p>
-        <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i>interpretability
-        </p>
-      </td>
-    </tr>
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-        <td valign="top" width="75%">
-            <papertitle>Robust Efficient Edge AI: New Principles and Frameworks for Empowering Artificial Intelligence on Edge Devices</papertitle>
-            <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span></p>
-            <em>PhD Dissertation, Georgia Tech, 2022</em>
-            <p>
-                [<a href="https://smartech.gatech.edu/handle/1853/67315" target="_blank">Thesis</a>][<a href="Dissertation/rahul-thesis-defense.pdf" target="_blank">Slides</a>][<a href="#" target="_blank">Video</a> (coming soon)]
-            </p>
+    <article>
+      <time datetime="2017">2017</time>
+      <div>
+        <h3>P-TELU: Parametric Tan Hyperbolic Linear Unit Activation for Deep Neural Networks</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://www.iiitd.edu.in/~anubha/">Anubha Gupta</a></p>
+        <p class="venue">International Conference on Computer Vision Workshops (ICCVW), Venice, Italy</p>
+        <p class="topics">Activation functions · Deep learning</p>
+        <div class="resources">
+          <a href="https://openaccess.thecvf.com/content_ICCV_2017_workshops/papers/w18/Duggal_P-TELU_Parametric_Tan_ICCV_2017_paper.pdf">Paper</a>
+          <a href="ICCV_2017/ICCVW_17_Poster.pdf">Poster</a>
+        </div>
+      </div>
+    </article>
 
-        </td>
-    </tr>
+    <article>
+      <time datetime="2016">2016</time>
+      <div>
+        <h3>Overlapping Cell Nuclei Segmentation in Microscopic Images Using Deep Belief Networks</h3>
+        <p class="authors"><strong>Rahul Duggal</strong>, <a href="https://www.iiitd.edu.in/~anubha/">Anubha Gupta</a>, <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&amp;hl=en">Ritu Gupta</a>, Manya Wadhwa, Chirag Ahuja</p>
+        <p class="venue">Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP), India</p>
+        <p class="topics">Stain segmentation · Deep belief networks</p>
+        <div class="resources">
+          <a href="https://doi.org/10.1145/3009977.3010043">Paper</a>
+          <a href="https://github.com/duggalrahul/Overlapping-Cell-Nuclei-Segmentation-using-DBN">Code</a>
+          <a href="ICVGIP_2016/ICVGIP_16_poster.pdf">Poster</a>
+        </div>
+      </div>
+    </article>
+  </main>
 
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-        <td valign="top" width="75%">
-            <papertitle>Towards Regression-Free Neural Networks for Diverse Compute Platforms</papertitle>
-            <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-                <a href="https://zhhoper.github.io" target="_blank">Hao Zhou</a>, 
-                <a href="#" target="_blank">Jun Fang</a>, 
-                <a href="http://shuoyang1213.me" target="_blank">Shuo Yang</a>, 
-                <a href="http://yjxiong.me" target="_blank">Yuanjun Xiong</a>,  
-                <a href="https://www.linkedin.com/in/wei-xia" target="_blank">Wei Xia</a>
-            </p>
-            <em>European Conference of Computer Vision (<b>ECCV</b>), 2022, Tel Aviv, Israel</em>
-            <p>
-                [<a href="https://arxiv.org/pdf/2209.13740.pdf" target="_blank">Paper</a>]
-                [<a href="ECCV_2022/REGNAS_poster.pdf" target="_blank">Poster</a>]
-                [<a href="https://youtu.be/_5JDfQKk3LU" target="_blank">Video</a>]
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> neural architecture search, representation learning 
-            </p>
-            
-
-        </td>
-    </tr>
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-      <td valign="top" width="75%">
-        <papertitle>MalNet: A Large-Scale Cybersecurity Image Database of Malicious Software</papertitle>
-        <p><a href="https://www.scottfreitas.com" target="_blank">Scott Freitas</a>,
-          <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-          <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a>
-        </p>
-        <em>International Conference on Information and Knowledge Management (<b>CIKM</b>), 2022, Atlanta, Georgia</em>
-        <p>
-        [<a href="https://arxiv.org/pdf/2102.01072.pdf" target="_blank">Paper</a>]
-        [<a href="https://mal-net.org" target="_blank">Demo</a>]
-        [<a href="https://github.com/safreita1/malnet-image" target="_blank">Code</a>]
-        </p>
-        <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> malware-classification, class-imbalance
-        </p>
-        
-      </td>
-    </tr>
-    
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-        <td valign="top" width="75%">
-            <papertitle>Compatibility-aware Heterogeneous Visual Search</papertitle>
-            <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-                <a href="https://zhhoper.github.io" target="_blank">Hao Zhou</a>, 
-                <a href="http://shuoyang1213.me" target="_blank">Shuo Yang</a>, 
-                <a href="http://yjxiong.me" target="_blank">Yuanjun Xiong</a>, 
-                <a href="https://www.linkedin.com/in/wei-xia" target="_blank">Wei Xia</a>,
-                <a href="https://pages.ucsd.edu/~ztu/" target="_blank">Zhuowen Tu</a>,
-                <a href="https://en.wikipedia.org/wiki/Stefano_Soatto" target="_blank">Stefano Soatto</a>
-            </p>
-            <em>Computer Vision and Pattern Recognition (<b>CVPR</b>), 2021, Nashville, USA</em>
-            <p>
-                [<a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Duggal_Compatibility-Aware_Heterogeneous_Visual_Search_CVPR_2021_paper.pdf" target="_blank">Paper</a>]
-                [<a href="https://openaccess.thecvf.com/content/CVPR2021/supplemental/Duggal_Compatibility-Aware_Heterogeneous_Visual_CVPR_2021_supplemental.pdf" target="_blank">Supplementary</a>]
-                [<a href="CVPR_2021/CVPR_poster.pdf" target="_blank">Poster</a>]
-                [<a href="https://youtu.be/z7gpfEQB0R8" target="_blank">Video</a>]
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> neural architecture search, visual search, compatible representations
-            </p>
-        </td>
-    </tr>
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-    
-        <td valign="top" width="75%">
-            <papertitle>HAR: Hardness Aware Reweighting for Imbalanced Datasets</papertitle>
-            <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-                  <a href="https://www.scottfreitas.com" target="_blank">Scott Freitas</a>,
-		          <a href="https://sunnydh.github.io" target="_blank">Sunny Dhamnani</a>,
-		          <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a>,
-		          <a href="https://www.sunlab.org" target="_blank">Jimeng Sun</a>
-            </p>
-            <em>IEEE Conference on Big Data (<b>BigData</b>), 2021, Orlando, USA</em>
-            <p>
-                [<a href="BigData_2021/HAR.pdf" target="_blank">Paper</a>] 
-                [<a href="BigData_2021/HAR_slides.pdf" target="_blank">Slides</a>]
-                [<a href="https://youtu.be/6NXhjO4iRXA" target="_blank">Video</a>]
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> class-imbalance, early-exiting
-            </p>
-        </td>
-    </tr>
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-    
-        <td valign="top" width="75%">
-            <papertitle>CUP: Cluster Pruning for Efficient Deep Neural Networks</papertitle>
-            <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-              <a href="https://sites.google.com/view/danicaxiao/home" target="_blank">Cao Xiao</a>,
-		          <a href="http://vuduc.org/v2/" target="_blank">Richard Vuduc</a>,
-		          <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a>,
-		          <a href="https://www.sunlab.org" target="_blank">Jimeng Sun</a>
-            </p>
-            <em>IEEE Conference on Big Data (<b>BigData</b>), 2021, Orlando, USA</em>
-            <p>
-                [<a href="BigData_2021/CUP.pdf" target="_blank">Paper</a>]
-                [<a href="https://github.com/duggalrahul/CUP_Public" target="_blank">Code</a>]
-                [<a href="BigData_2021/CUP_slides.pdf" target="_blank">Slides</a>]
-                [<a href="https://youtu.be/tywQywFJekg" target="_blank">Video</a>]
-                
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> filter-pruning, clustering, neural network compression
-            </p>
-        </td>
-    </tr>
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-    
-        <td valign="top" width="75%">
-            <papertitle>NeuroCartography: Scalable Automatic Visual Summarization of Concepts in Deep Neural Networks</papertitle>
-            <p>
-              <a href="https://haekyu.com" target="_blank">Haekyu Park</a>,
-              <a href="http://nilakshdas.com" target="_blank">Nilaksh Das</a>,
-              <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-              <a href="https://www.austinpwright.com" target="_blank">Austin P. Wright</a>,
-              <a href="https://oshaikh.com" target="_blank">Omar Shaikh</a>,
-              <a href="https://fredhohman.com" target="_blank">Fred Hohman</a>,
-              <a href="https://www.cc.gatech.edu/~dchau/" target="_blank">Duen Horng Chau</a>
-            </p>
-            <em>IEEE Transactions on Visualization and Computer Graphics (<b>TVCG</b>), 2021</em>
-            <p>
-                [<a href="https://arxiv.org/pdf/2108.12931.pdf" target="_blank">Paper</a>]
-                [<a href="https://poloclub.github.io/neuro-cartography/" target="_blank">Demo</a>]
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> concept-visualization, neural networks
-            </p>
-        </td>
-    </tr>
-
-       
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()" >
-      
-      <td valign="top" width="75%">
-            <papertitle>REST : Robust and Efficient Neural Networks for Sleep Staging in the Wild</papertitle>
-          <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span><sup>*</sup>, 
-            <a href="https://www.scottfreitas.com/" target="_blank">Scott Freitas</a><sup>*</sup>,  <a href="https://sites.google.com/view/danicaxiao/home" target="_blank">Cao Xiao</a>, <a href="https://faculty.cc.gatech.edu/~dchau/" target="_blank">Polo Chau</a>, <a href="https://www.cc.gatech.edu/people/jimeng-sun" target="_blank">Jimeng Sun</a> (* = equal contribution)            
-          </p> 
-        <em>The Web Conference (<b>WWW</b>), 2020, Taipei</em> <font color="red">(Oral)</font> 
-        <p>
-            [<a href="https://dl.acm.org/doi/abs/10.1145/3366423.3380241" target="_blank">Paper</a>]
-            [<a href="https://arxiv.org/pdf/2001.11363.pdf" target="_blank">Arxiv</a>]
-            [<a href="https://github.com/duggalrahul/REST" target="_blank">Code</a>]
-            [<a href="https://youtu.be/7-zTIF2WEOw" target="_blank">Video</a>]
-            
-        </p>
-        <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> filter-pruning, noise-robustness, adversarial-training, 
-        </p>
-
-      </td>
-    </tr>
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-    
-        <td valign="top" width="75%">
-            <papertitle>GCTI-SN: Geometry-inspired chemical and tissue invariant stain normalization of microscopic medical images</papertitle>
-            <p>
-                <a href="https://www.iiitd.edu.in/~anubha/" target="_blank">Anubha Gupta</a>,
-                <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-                <a href="https://shivgahlout.github.io" target="_blank">Shiv Gehlot</a>, 
-                <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&hl=en" target="_blank">Ritu Gupta</a>,
-                Anvit Mangal,
-                Lalit Kumar,
-                Nisarg Thakkar,
-                Devprakash Satpathy
-            </p>
-            <em>Medical Image Analysis, 2020</em>
-            <p>
-                [<a href="https://www.sciencedirect.com/science/article/abs/pii/S1361841520301523" target="_blank">Paper</a>]
-                [<a href="https://github.com/shivgahlout/GCTI-SN" target="_blank">Code</a>]</p>
-
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> stain-normalization, singular value decomposition, basis alignment 
-            </p>
-        </td>
-    </tr>
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-    
-        <td valign="top" width="75%">
-            <papertitle>PCSeg: Color model driven probabilistic multiphase level set based tool for plasma cell segmentation in multiple myeloma</papertitle>
-            <p>
-                <a href="https://www.iiitd.edu.in/~anubha/" target="_blank">Anubha Gupta</a>,
-                Pramit Mallick,
-                <a href="http://faculty.iiitd.ac.in/~ojaswa/" target="_blank">Ojaswa Sharma</a>,
-                <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&hl=en" target="_blank">Ritu Gupta</a>,
-                <span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>
-            </p>
-            <em>PLOS ONE, 2018</em>
-            </br>
-            <p>
-                [<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0207908" target="_blank">Paper</a>]
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> stain-segmentation, level-sets
-            </p>
-        </td>
-    </tr>
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()">
-    
-        <td valign="top" width="75%">
-            <papertitle>SD-Layer: Stain Deconvolutional layer for CNNs in Medical Microscopic Imaging</papertitle>
-            <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>,
-                <a href="https://www.iiitd.edu.in/~anubha/" target="_blank">Anubha Gupta</a>,
-                <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&hl=en" target="_blank">Ritu Gupta</a>,
-                Pramit Mallick
-            </p>
-            <em>Medical Image Computing and Computer Assisted Intervention (<b>MICCAI</b>), 2017, Quebec City, Canada</em>
-            <p>
-                [<a href="https://link.springer.com/chapter/10.1007/978-3-319-66179-7_50" target="_blank">Paper</a>]
-                [<a href="https://github.com/duggalrahul/SD-Layer" target="_blank">Code</a>]
-                [<a href="MICCAI_2017/MICCAI_Poster.pdf" target="_blank">Poster</a>]
-            </p>
-            <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> tissue-classification, conv nets, optical-density colorspace 
-            </p>
-        </td>
-    
-    </tr>
-     <tr onmouseout="portrait_stop()" onmouseover="portrait_start()" >
-      
-      <td valign="top" width="75%">
-            <papertitle>P-TELU : Parametric Tan Hyperbolic Linear Unit Activation for Deep Neural Networks</papertitle>
-          <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>, 
-            <a href="https://www.iiitd.edu.in/~anubha/" target="_blank">Anubha Gupta</a>            
-          </p> 
-        <em>International Conference of Computer Vision Workshops (<b>ICCVW</b>), 2017, Venice, Italy </em>  
-        <p>
-          [<a href="http://openaccess.thecvf.com/content_ICCV_2017_workshops/papers/w18/Duggal_P-TELU_Parametric_Tan_ICCV_2017_paper.pdf" target="_blank">Paper</a>]
-          [<a href="ICCV_2017/ICCVW_17_Poster.pdf" target="_blank">Poster</a>]
-        </p>
-        <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> activation functions, deep learning
-            </p>
-      </td>
-    </tr>
-
-
-    <tr onmouseout="portrait_stop()" onmouseover="portrait_start()" >
-     
-      <td valign="top" width="75%">
-            <papertitle>Overlapping Cell Nuclei Segmentation in Microscopic Images Using Deep Belief Networks</papertitle>
-          <p><span style="font-weight: bold; font-size: 1.1em;">Rahul Duggal</span>, 
-            <a href="https://www.iiitd.edu.in/~anubha/" target="_blank">Anubha Gupta</a>, 
-            <a href="https://scholar.google.co.in/citations?user=ICUcieAAAAAJ&hl=en" target="_blank">Ritu Gupta</a>, Manya Wadhwa, Chirag Ahuja
-          </p> 
-        <em>Indian Conference on Computer Vision, Graphics and Image Processing (<b>ICVGIP</b>), 2016, India</em>        
-        </br>
-        <p>
-          [<a href="dl.acm.org/citation.cfm?id=3010043&CFID=708916033&CFTOKEN=53098445" target="_blank">Paper</a>]
-          [<a href="https://github.com/duggalrahul/Overlapping-Cell-Nuclei-Segmentation-using-DBN" target="_blank">Code</a>]
-          [<a href="ICVGIP_2016/ICVGIP_16_poster.pdf" target="_blank">Poster</a>]
-        </p>
-        <p style="font-family:courier; color: #d95f02;" >
-            <i class="inline-icon material-icons" style="color: gray;">label</i> stain-segmentation, deep belief networks
-            </p>
-        </br>
-         </br>
-      </td>
-    </tr>   
-   
-    
-  </table>
-
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" class="publications">
-  
-    
-
-    
-    
-  
-    
-  
-  
-  </table>
-
-    <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <tr>
-        <td width="67%">
-        <br>
-        <p style="text-align:left">
-        Thanks to <a href="https://jonbarron.info/">John Barron</a> for the website design.
-           
-        </p>
-        </td>
-        <td width="33%">
-          <div style="width:80px; height:80px;">
-            <script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?d=MpTuLbATR07uHidV_cMqALI_fq-GR3ZuQCVNkiU_TfQ&cl=ffffff&w=a">
-              </script>
-            </div>
-        </td>
-      </tr>
-      </table>
-      <script type="text/javascript">
-      var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-          document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-
-      </script> <script type="text/javascript">
-      try {
-          var pageTracker = _gat._getTracker("UA-7580334-1");
-          pageTracker._trackPageview();
-          } catch(err) {}
-      </script>
-    </td>
-    </tr>    
-  </table>
-
- 
-
-  
-
-  </body>
+  <footer>
+    <p>Design inspired by <a href="https://jonbarron.info/">Jon Barron</a>.</p>
+    <div id="visitors" style="width:80px"></div>
+  </footer>
+  <script>
+    // Keep local previews out of visitor statistics.
+    if (["www.rahulduggal.com", "rahulduggal.com", "duggalrahul.github.io"].includes(location.hostname)) {
+      const map = document.createElement("script");
+      map.id = "clustrmaps";
+      map.src = "https://cdn.clustrmaps.com/map_v2.js?d=MpTuLbATR07uHidV_cMqALI_fq-GR3ZuQCVNkiU_TfQ&cl=ffffff&w=a";
+      document.getElementById("visitors").appendChild(map);
+      const analytics = document.createElement("script");
+      analytics.src = "https://ssl.google-analytics.com/ga.js";
+      analytics.onload = () => window._gat._getTracker("UA-7580334-1")._trackPageview();
+      document.head.appendChild(analytics);
+    }
+  </script>
+</body>
 </html>
